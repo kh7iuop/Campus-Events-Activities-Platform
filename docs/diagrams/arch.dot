@@ -1,0 +1,7 @@
+digraph A { rankdir=LR; bgcolor=white; pad=0.5; fontname=Helvetica; label="System Architecture Diagram"; labelloc=t; fontsize=24; nodesep=0.6; ranksep=1.6;
+ node [fontname=Helvetica,fontsize=17,shape=box,style="filled,rounded",margin="0.35,0.25",penwidth=1.5]; edge [fontname=Helvetica,fontsize=13,color="#444444",penwidth=1.6];
+ F [label="Frontend\nHTML5 + CSS3 + JavaScript\n(static pages, fetch() calls)",fillcolor="#e8e2ff",color="#7c5cff"];
+ B [label="Backend\nASP.NET Core 8 Web API (C#)\nAuthentication - Business rules - EF Core",fillcolor="#d8f5e6",color="#2a9d62"];
+ DB [label="Database\nMicrosoft SQL Server\nRoles - Users - Categories - Events - EventRegistrations",shape=cylinder,fillcolor="#ffe0ec",color="#d6457a"];
+ F -> B [label="HTTP + JSON  "]; B -> F [label="JSON  ",style=dashed]; B -> DB [label="SQL (EF Core)  "];
+}

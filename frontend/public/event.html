@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event - Campus Events</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="event">
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="/">Campus Events</a>
+    <nav id="nav">
+      <a class="nav-main" href="/index.html">Home</a>
+      <a class="nav-main" href="/events.html">Events</a>
+      <span id="navAuth"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container" id="content">
+
+    <div class="loading" id="pageLoading">Loading...</div>
+
+    <div class="empty" id="evNotFound" hidden>
+      <h2>Event not found</h2>
+      <a href="/events.html">Back to events</a>
+    </div>
+
+    <div class="detail" id="evDetail" hidden>
+      <div>
+        <img id="evCover" alt="">
+        <h1 id="evTitle"></h1>
+        <p id="evBadges"></p>
+        <p class="desc" id="evDesc"></p>
+      </div>
+
+      <div class="panel">
+        <p><b>Starts</b><br><span id="evStart"></span></p>
+        <p><b>Ends</b><br><span id="evEnd"></span></p>
+        <p><b>Venue</b><br><span id="evVenue"></span></p>
+        <p><b>Seats</b><br><span id="seats"></span> of <span id="evCapacity"></span> left</p>
+
+        <div id="evManage" hidden>
+          <p>
+            <a class="btn secondary small" id="evEdit">Edit</a>
+            <a class="btn secondary small" id="evAttendees">Attendees</a>
+          </p>
+        </div>
+
+        <div id="evAction">
+          <a class="btn" id="actLogin" hidden>Log in to register</a>
+          <p class="muted" id="actNote" hidden></p>
+          <p id="actBadge" hidden></p>
+          <button class="btn" id="act" data-m="POST" hidden>Register</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">Campus Events &amp; Activities Platform - DEPI capstone</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event form - Campus Events</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="eventform">
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="/">Campus Events</a>
+    <nav id="nav">
+      <a class="nav-main" href="/index.html">Home</a>
+      <a class="nav-main" href="/events.html">Events</a>
+      <span id="navAuth"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container" id="content">
+    <div class="panel form-wide">
+      <h1 id="pageTitle">New event</h1>
+
+      <form id="form">
+        <div class="alert error" hidden></div>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" name="title" required maxlength="150">
+          <div class="err" data-err="Title"></div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="5" required></textarea>
+          <div class="err" data-err="Description"></div>
+        </div>
+
+        <div class="field">
+          <label for="venue">Venue</label>
+          <input id="venue" name="venue" required>
+          <div class="err" data-err="Venue"></div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="startDate">Starts</label>
+            <input type="datetime-local" id="startDate" name="startDate" required>
+            <div class="err" data-err="StartDate"></div>
+          </div>
+          <div class="field">
+            <label for="endDate">Ends</label>
+            <input type="datetime-local" id="endDate" name="endDate" required>
+            <div class="err" data-err="EndDate"></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="capacity">Capacity</label>
+            <input type="number" id="capacity" name="capacity" min="1" value="50" required>
+            <div class="err" data-err="Capacity"></div>
+          </div>
+          <div class="field">
+            <label for="categoryId">Category</label>
+            <select id="categoryId" name="categoryId" required>
+              <option value="">Choose...</option>
+            </select>
+            <div class="err" data-err="CategoryId"></div>
+          </div>
+        </div>
+
+        <button class="btn">Save</button>
+        <a class="btn secondary" href="/organizer.html">Cancel</a>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Campus Events &amp; Activities Platform - DEPI capstone</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

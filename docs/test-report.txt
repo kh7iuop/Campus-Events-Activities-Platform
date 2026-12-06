@@ -1,0 +1,97 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  CampusEvents.Web -> /tmp/w/CampusEvents/backend/CampusEvents.Web/bin/Debug/net8.0/CampusEvents.Web.dll
+  CampusEvents.Tests -> /tmp/w/CampusEvents/backend/CampusEvents.Tests/bin/Debug/net8.0/CampusEvents.Tests.dll
+Test run for /tmp/w/CampusEvents/backend/CampusEvents.Tests/bin/Debug/net8.0/CampusEvents.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.34)
+[xUnit.net 00:00:00.07]   Discovering: CampusEvents.Tests
+[xUnit.net 00:00:00.12]   Discovered:  CampusEvents.Tests
+[xUnit.net 00:00:00.12]   Starting:    CampusEvents.Tests
+  Passed CampusEvents.Tests.CoverImagesTests.Title_keyword_wins_over_category [3 ms]
+  Passed CampusEvents.Tests.CoverImagesTests.Category_is_used_when_title_has_no_keyword [< 1 ms]
+  Passed CampusEvents.Tests.CoverImagesTests.Every_photo_the_helper_can_return_exists_on_disk [1 ms]
+  Passed CampusEvents.Tests.CoverImagesTests.Unknown_category_gets_a_stable_fallback_photo [< 1 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_MissingRequiredField_ReturnsFieldError(field: "Venue") [927 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_MissingRequiredField_ReturnsFieldError(field: "Title") [23 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_MissingRequiredField_ReturnsFieldError(field: "Description") [9 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Search_ReturnsOnlyPublishedEvents [133 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_ByAdmin_Succeeds [83 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Search_AvailableOnly_HidesFullAndEndedEvents [120 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_ValidInput_CreatesDraftOwnedByOrganizer [30 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_NonPositiveCapacity_IsRejected(cap: 0) [9 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_NonPositiveCapacity_IsRejected(cap: -5) [9 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Search_ByText_MatchesTitleDescriptionOrVenue [27 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Cancel_ByOtherOrganizer_IsForbidden [11 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Publish_ByOtherOrganizer_IsForbidden [13 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Publish_CancelledEvent_IsConflict [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_CancelledEvent_IsConflict [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Get_Draft_HiddenFromStudentsAndAnonymous_VisibleToOwnerAndAdmin [23 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_UnknownCategory_IsRejected [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Cancel_ByAdmin_Succeeds [12 ms]
+  Passed CampusEvents.Tests.EventServiceTests.GetRegistrations_OnlyOwnerOrAdmin [24 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_ByStudent_IsForbidden [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_ByAnotherOrganizer_IsForbidden_AndDataUnchanged [11 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Cancel_Twice_IsConflict [11 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_MissingDate_ReturnsFieldError [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Search_Paginates_AndPutsEndedEventsLast [25 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Publish_Draft_ByOwner_Succeeds [14 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_AsStudent_IsForbidden [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Publish_AlreadyPublished_IsConflict [23 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Search_ByCategory_AndDateRange [38 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_MissingEvent_IsNotFound [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_StartInThePast_IsRejected [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.ListManaged_OrganizerSeesOnlyOwn_AdminSeesAll [29 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_ByOwner_Succeeds [13 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Cancel_ByOwner_SetsCancelled_AndBlocksNewRegistrations [12 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Create_EndBeforeStart_IsRejected [12 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Publish_EndedEvent_IsConflict [10 ms]
+  Passed CampusEvents.Tests.EventServiceTests.Update_CapacityBelowCurrentRegistrations_IsRejected [14 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.Deactivate_ByNonAdmin_IsForbidden [11 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.ListUsers_NonAdmin_IsForbidden [11 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.ChangeRole_Works_ForAdmin_RejectsUnknownRole_AndSelf [19 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.Dashboard_NonAdmin_IsForbidden [13 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.Deactivate_User_Works_ButNotYourself [11 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.AddCategory_Validates_AndRejectsDuplicates [13 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.Deactivate_UnknownUser_IsNotFound [17 ms]
+  Passed CampusEvents.Tests.AdminServiceTests.Dashboard_CountsAreCorrect [60 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_DuplicateEmail_IsConflict_CaseInsensitive [91 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Login_WrongPassword_AndUnknownEmail_GiveSameGenericMessage [166 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_InvalidInput_ReturnsFieldError(n: "Valid Name", e: "a@c.test", p: "onlyletters", field: "Password") [10 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_InvalidInput_ReturnsFieldError(n: "Valid Name", e: "a@c.test", p: "short1", field: "Password") [9 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_InvalidInput_ReturnsFieldError(n: "ab", e: "a@c.test", p: "Passw0rdX", field: "FullName") [8 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_InvalidInput_ReturnsFieldError(n: "Valid Name", e: "not-an-email", p: "Passw0rdX", field: "Email") [9 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_InvalidInput_ReturnsFieldError(n: "Valid Name", e: "a@c.test", p: "12345678", field: "Password") [8 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_CreatesStudent_WithHashedPassword [87 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Login_CorrectCredentials_Succeeds [154 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Login_DeactivatedUser_IsForbidden [83 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_CanChooseOrganizer_ButNeverAdmin [154 ms]
+  Passed CampusEvents.Tests.AuthServiceTests.Register_SamePasswordTwice_ProducesDifferentHashes [160 ms]
+  Passed CampusEvents.Tests.MockingTests.AvailabilityFilter_UsesTheInjectedClock_ToHideEndedEvents [58 ms]
+  Passed CampusEvents.Tests.MockingTests.Create_StampsCreatedAtFromTheInjectedClock [11 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_WhenFull_IsBlocked [10 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.UniqueIndex_PreventsDuplicateRowsAtDatabaseLevel [13 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_NonStudentRoles_AreForbidden(role: "Admin") [11 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_NonStudentRoles_AreForbidden(role: "Organizer") [9 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_Twice_IsRejectedAsDuplicate [15 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Student_CannotCancelSomeoneElsesRegistration [20 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_ForDraftEvent_LooksLikeNotFound [11 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.MyRegistrations_ReturnsOnlyOwnRows [19 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_Succeeds_AndReducesRemainingSeats [21 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_MissingEvent_IsNotFound [9 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_ForCancelledEvent_IsBlocked [10 ms]
+[xUnit.net 00:00:03.35]   Finished:    CampusEvents.Tests
+  Passed CampusEvents.Tests.RegistrationServiceTests.Register_ForEndedEvent_IsBlocked [10 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Cancel_AfterEventEnded_IsBlocked [10 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Cancel_Twice_SecondIsNotFound [10 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Cancel_FreesTheSeat_AndAllowsReRegistrationWithoutDuplicateRow [13 ms]
+  Passed CampusEvents.Tests.RegistrationServiceTests.Cancel_WithoutRegistration_IsNotFound [9 ms]
+
+Test Run Successful.
+Total tests: 77
+     Passed: 77
+ Total time: 3.7923 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

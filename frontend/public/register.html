@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - Campus Events</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="register">
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="/">Campus Events</a>
+    <nav id="nav">
+      <a class="nav-main" href="/index.html">Home</a>
+      <a class="nav-main" href="/events.html">Events</a>
+      <span id="navAuth"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="auth-bg auth-register">
+  <div class="container">
+    <div class="panel narrow">
+      <h1>Create an account</h1>
+
+      <form id="form">
+        <div class="alert error" hidden></div>
+
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" required>
+          <div class="err" data-err="FullName"></div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+          <div class="err" data-err="Email"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password (8+ characters, a letter and a digit)</label>
+          <input id="password" name="password" type="password" required>
+          <div class="err" data-err="Password"></div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" required>
+        </div>
+
+        <div class="field">
+          <label for="accountType">I am a</label>
+          <select id="accountType" name="accountType">
+            <option value="Student">Student</option>
+            <option value="Organizer">Organizer</option>
+          </select>
+        </div>
+
+        <button class="btn block">Sign up</button>
+      </form>
+
+      <p class="muted">Already registered? <a href="/login.html">Log in</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site">Campus Events &amp; Activities Platform - DEPI capstone</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

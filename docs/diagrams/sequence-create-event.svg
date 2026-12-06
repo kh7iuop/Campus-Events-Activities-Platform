@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1002" font-family="Helvetica,Arial,sans-serif"><rect width="100%" height="100%" fill="white"/>
+<text x="480.0" y="38" text-anchor="middle" font-size="22">Sequence Diagram 3 - Organizer creates and publishes an event</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333"/></marker></defs>
+<rect x="30" y="60" width="140" height="38" rx="8" fill="#e8e2ff" stroke="#555"/><text x="100" y="84" text-anchor="middle" font-size="13" font-weight="bold">Organizer (Browser)</text>
+<line x1="100" y1="98" x2="100" y2="972" stroke="#999" stroke-dasharray="5,5"/>
+<rect x="220" y="60" width="140" height="38" rx="8" fill="#dff3ff" stroke="#555"/><text x="290" y="84" text-anchor="middle" font-size="13" font-weight="bold">EventsApiController</text>
+<line x1="290" y1="98" x2="290" y2="972" stroke="#999" stroke-dasharray="5,5"/>
+<rect x="410" y="60" width="140" height="38" rx="8" fill="#d8f5e6" stroke="#555"/><text x="480" y="84" text-anchor="middle" font-size="13" font-weight="bold">EventService</text>
+<line x1="480" y1="98" x2="480" y2="972" stroke="#999" stroke-dasharray="5,5"/>
+<rect x="600" y="60" width="140" height="38" rx="8" fill="#fff0d6" stroke="#555"/><text x="670" y="84" text-anchor="middle" font-size="13" font-weight="bold">AppDbContext</text>
+<line x1="670" y1="98" x2="670" y2="972" stroke="#999" stroke-dasharray="5,5"/>
+<rect x="790" y="60" width="140" height="38" rx="8" fill="#ffe0ec" stroke="#555"/><text x="860" y="84" text-anchor="middle" font-size="13" font-weight="bold">SQL Server</text>
+<line x1="860" y1="98" x2="860" y2="972" stroke="#999" stroke-dasharray="5,5"/>
+<line x1="100" y1="130" x2="287" y2="130" stroke="#333" marker-end="url(#a)"/>
+<text x="195.0" y="123" text-anchor="middle" font-size="12">1. fetch POST /api/manage/events (JSON)</text>
+<line x1="290" y1="182" x2="477" y2="182" stroke="#333" marker-end="url(#a)"/>
+<text x="385.0" y="175" text-anchor="middle" font-size="12">2. CreateAsync(actor, input)</text>
+<path d="M480,222 h42 v24 h-42" fill="none" stroke="#333" marker-end="url(#a)"/><text x="530" y="238" font-size="12">3. Check role is Organizer/Admin</text>
+<path d="M480,274 h42 v24 h-42" fill="none" stroke="#333" marker-end="url(#a)"/><text x="530" y="290" font-size="12">4. Validate title, description, venue, dates, capacity, category</text>
+<line x1="480" y1="338" x2="667" y2="338" stroke="#333" marker-end="url(#a)"/>
+<text x="575.0" y="331" text-anchor="middle" font-size="12">5. Add Event (Status = Draft, OrganizerId = actor)</text>
+<line x1="670" y1="390" x2="857" y2="390" stroke="#333" marker-end="url(#a)"/>
+<text x="765.0" y="383" text-anchor="middle" font-size="12">6. INSERT Events</text>
+<line x1="860" y1="442" x2="673" y2="442" stroke="#333" stroke-dasharray="6,4" marker-end="url(#b)"/>
+<text x="765.0" y="435" text-anchor="middle" font-size="12">7. ok</text>
+<line x1="480" y1="494" x2="293" y2="494" stroke="#333" stroke-dasharray="6,4" marker-end="url(#b)"/>
+<text x="385.0" y="487" text-anchor="middle" font-size="12">8. Ok(&quot;created as a draft&quot;)</text>
+<line x1="290" y1="546" x2="103" y2="546" stroke="#333" stroke-dasharray="6,4" marker-end="url(#b)"/>
+<text x="195.0" y="539" text-anchor="middle" font-size="12">9. 200 JSON + success toast, page goes to My events</text>
+<line x1="100" y1="598" x2="287" y2="598" stroke="#333" marker-end="url(#a)"/>
+<text x="195.0" y="591" text-anchor="middle" font-size="12">10. fetch POST /api/manage/events/{id}/publish</text>
+<line x1="290" y1="650" x2="477" y2="650" stroke="#333" marker-end="url(#a)"/>
+<text x="385.0" y="643" text-anchor="middle" font-size="12">11. PublishAsync(actor, id)</text>
+<path d="M480,690 h42 v24 h-42" fill="none" stroke="#333" marker-end="url(#a)"/><text x="530" y="706" font-size="12">12. Owner or Admin? not cancelled / ended / already published?</text>
+<line x1="480" y1="754" x2="667" y2="754" stroke="#333" marker-end="url(#a)"/>
+<text x="575.0" y="747" text-anchor="middle" font-size="12">13. Status = Published</text>
+<line x1="670" y1="806" x2="857" y2="806" stroke="#333" marker-end="url(#a)"/>
+<text x="765.0" y="799" text-anchor="middle" font-size="12">14. UPDATE Events</text>
+<line x1="290" y1="858" x2="103" y2="858" stroke="#333" stroke-dasharray="6,4" marker-end="url(#b)"/>
+<text x="195.0" y="851" text-anchor="middle" font-size="12">15. Event now visible to students</text>
+</svg>

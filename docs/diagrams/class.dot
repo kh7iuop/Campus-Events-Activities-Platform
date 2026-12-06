@@ -1,0 +1,16 @@
+digraph CL { rankdir=TB; bgcolor=white; pad=0.4; fontname=Helvetica; label="Class Diagram - domain model and services"; labelloc=t; fontsize=22; nodesep=0.5; ranksep=1.1;
+ node [shape=record,fontname=Helvetica,fontsize=11,style=filled,fillcolor="#f7f6ff"]; edge [fontname=Helvetica,fontsize=10,color="#555555"];
+ Role [label="{Role|+Id: int\l+Name: string\l|}"];
+ User [label="{User|+Id: int\l+FullName: string\l+Email: string\l+PasswordHash: string\l+RoleId: int\l+IsActive: bool\l|}"];
+ Category [label="{Category|+Id: int\l+Name: string\l|}"];
+ Event [label="{Event|+Id: int\l+Title, Description, Venue: string\l+StartDate, EndDate: DateTime\l+Capacity: int\l+Status: EventStatus\l|+ActiveRegistrations: int\l+RemainingSeats: int\l}"];
+ Reg [label="{EventRegistration|+Id: int\l+EventId, StudentId: int\l+Status: RegistrationStatus\l+RegisteredAt, CancelledAt\l|}"];
+ ES [label="{«enum» EventStatus|Draft\lPublished\lCancelled\l}",fillcolor="#fff0d6"]; RS [label="{«enum» RegistrationStatus|Registered\lCancelled\l}",fillcolor="#fff0d6"];
+ Role -> User [arrowhead=none,taillabel="1",headlabel="*"]; User -> Event [arrowhead=none,label="organizes",taillabel="1",headlabel="*"];
+ Category -> Event [arrowhead=none,taillabel="1",headlabel="*"]; Event -> Reg [arrowhead=none,taillabel="1",headlabel="*"]; User -> Reg [arrowhead=none,label="registers",taillabel="1",headlabel="*"];
+ Event -> ES [style=dashed,arrowhead=open]; Reg -> RS [style=dashed,arrowhead=open];
+ IA [label="{«interface» IAuthService|+RegisterAsync()\l+LoginAsync()\l}",fillcolor="#d8f5e6"]; IE [label="{«interface» IEventService|+SearchPublishedAsync()\l+GetAsync()\l+CreateAsync()\l+UpdateAsync()\l+PublishAsync()\l+CancelAsync()\l+GetRegistrationsAsync()\l}",fillcolor="#d8f5e6"];
+ IR [label="{«interface» IRegistrationService|+RegisterAsync()\l+CancelAsync()\l+GetMyRegistrationsAsync()\l}",fillcolor="#d8f5e6"]; IAd [label="{«interface» IAdminService|+GetDashboardAsync()\l+ListUsersAsync()\l+SetUserActiveAsync()\l+ChangeUserRoleAsync()\l+AddCategoryAsync()\l}",fillcolor="#d8f5e6"];
+ DB [label="{AppDbContext|+Users, Roles, Categories\l+Events, EventRegistrations\l|}",fillcolor="#dff3ff"];
+ IA -> DB [style=dashed,arrowhead=open,label="uses"]; IE -> DB [style=dashed,arrowhead=open]; IR -> DB [style=dashed,arrowhead=open]; IAd -> DB [style=dashed,arrowhead=open]; DB -> Event [style=dashed,arrowhead=open,constraint=false];
+}

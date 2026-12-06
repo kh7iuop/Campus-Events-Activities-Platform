@@ -1,0 +1,55 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.7, ranksep=1.3, fontname="Helvetica", label="Campus Events Platform - ERD (SQL Server)", labelloc=t, fontsize=22];
+  node [shape=plain, fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=11, color="#555555", dir=both, arrowtail=tee, arrowhead=crow];
+
+  Roles [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#7c5cff" colspan="3"><font color="white"><b>Roles</b></font></td></tr>
+   <tr><td port="id" align="left"><b>PK</b></td><td align="left">Id</td><td align="left">int identity</td></tr>
+   <tr><td></td><td align="left">Name</td><td align="left">nvarchar(30) UNIQUE</td></tr></table>>];
+
+  Users [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#7c5cff" colspan="3"><font color="white"><b>Users</b></font></td></tr>
+   <tr><td port="id" align="left"><b>PK</b></td><td align="left">Id</td><td align="left">int identity</td></tr>
+   <tr><td align="left"></td><td align="left">FullName</td><td align="left">nvarchar(100)</td></tr>
+   <tr><td align="left"></td><td align="left">Email</td><td align="left">nvarchar(200) UNIQUE</td></tr>
+   <tr><td align="left"></td><td align="left">PasswordHash</td><td align="left">nvarchar(500)</td></tr>
+   <tr><td port="role" align="left"><b>FK</b></td><td align="left">RoleId</td><td align="left">int NOT NULL</td></tr>
+   <tr><td></td><td align="left">IsActive</td><td align="left">bit</td></tr>
+   <tr><td></td><td align="left">CreatedAt</td><td align="left">datetime2</td></tr></table>>];
+
+  Categories [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#ff6fb1" colspan="3"><font color="white"><b>Categories</b></font></td></tr>
+   <tr><td port="id" align="left"><b>PK</b></td><td align="left">Id</td><td align="left">int identity</td></tr>
+   <tr><td></td><td align="left">Name</td><td align="left">nvarchar(60) UNIQUE</td></tr></table>>];
+
+  Events [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#2fa36b" colspan="3"><font color="white"><b>Events</b></font></td></tr>
+   <tr><td port="id" align="left"><b>PK</b></td><td align="left">Id</td><td align="left">int identity</td></tr>
+   <tr><td></td><td align="left">Title</td><td align="left">nvarchar(150)</td></tr>
+   <tr><td></td><td align="left">Description</td><td align="left">nvarchar(4000)</td></tr>
+   <tr><td></td><td align="left">Venue</td><td align="left">nvarchar(200)</td></tr>
+   <tr><td></td><td align="left">StartDate</td><td align="left">datetime2</td></tr>
+   <tr><td></td><td align="left">EndDate</td><td align="left">datetime2 (&gt;= StartDate)</td></tr>
+   <tr><td></td><td align="left">Capacity</td><td align="left">int (&gt; 0)</td></tr>
+   <tr><td></td><td align="left">Status</td><td align="left">int: 0 Draft 1 Published 2 Cancelled</td></tr>
+   <tr><td port="cat" align="left"><b>FK</b></td><td align="left">CategoryId</td><td align="left">int NOT NULL</td></tr>
+   <tr><td port="org" align="left"><b>FK</b></td><td align="left">OrganizerId</td><td align="left">int NOT NULL</td></tr>
+   <tr><td></td><td align="left">CreatedAt</td><td align="left">datetime2</td></tr></table>>];
+
+  Reg [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#e08a1e" colspan="3"><font color="white"><b>EventRegistrations</b></font></td></tr>
+   <tr><td port="id" align="left"><b>PK</b></td><td align="left">Id</td><td align="left">int identity</td></tr>
+   <tr><td port="ev" align="left"><b>FK</b></td><td align="left">EventId</td><td align="left">int NOT NULL</td></tr>
+   <tr><td port="st" align="left"><b>FK</b></td><td align="left">StudentId</td><td align="left">int NOT NULL</td></tr>
+   <tr><td></td><td align="left">Status</td><td align="left">int: 0 Registered 1 Cancelled</td></tr>
+   <tr><td></td><td align="left">RegisteredAt</td><td align="left">datetime2</td></tr>
+   <tr><td></td><td align="left">CancelledAt</td><td align="left">datetime2 NULL</td></tr>
+   <tr><td colspan="3" bgcolor="#fff4d6" align="left"><i>UNIQUE (EventId, StudentId)</i></td></tr></table>>];
+
+  Roles -> Users:role [label="1 : N  has"];
+  Categories -> Events:cat [label="1 : N  classifies"];
+  Users -> Events:org [label="1 : N  organizes", constraint=true];
+  Events -> Reg:ev [label="1 : N  receives"];
+  Users -> Reg:st [label="1 : N  registers"];
+}
