@@ -34,9 +34,9 @@ Student events are announced in scattered chats and posters. Students can't see 
 /backend/CampusEvents.Web  BACKEND: ASP.NET Core Web API (Controllers, Services, Data/EF Core, Models)
 /backend/CampusEvents.Tests xUnit tests (77)
 /tests-e2e                 Browser end-to-end checks (Puppeteer, 31 checks)
-/docs                      diagrams, wireframes, schema.sql, test report, screenshots, explanation
+/docs                      diagrams, wireframes, schema.sql, test report, screenshots, API and testing notes
 ```
-The frontend is plain static files. It has no build step and no framework: every page is an `.html` file that calls the backend with `fetch()` and JSON. For convenience the backend also serves the static files from `frontend/public` (`UseDefaultFiles` + `UseStaticFiles` in `Program.cs`), so `dotnet run` starts everything on one URL. You can also open the same files from any static web server, as long as it forwards `/api` to the backend.
+The frontend is plain static files. It has no build step and no framework: every page is a complete `.html` file, with its header, nav, form and footer written in the HTML, that calls the backend with `fetch()` and fills the data-driven parts from JSON. `js/app.js` holds the shared helpers and one function per page. For convenience the backend also serves the static files from `frontend/public` (`UseDefaultFiles` + `UseStaticFiles` in `Program.cs`), so `dotnet run` starts everything on one URL. You can also open the same files from any static web server, as long as it forwards `/api` to the backend.
 
 Mapping to the brief's suggested layout: `backend/CampusEvents.Web` = `/src`, `backend/CampusEvents.Tests` = `/tests`, `docs/` = `/docs`.
 
@@ -85,16 +85,16 @@ Swagger UI at `/swagger` (Development). Endpoints, examples and error codes: `do
 - `docs/diagrams/` use case, ERD (Chen notation) + `schema.png` (tables, PK/FK), class, architecture, 3 sequence diagrams (PNG + source)
 - `docs/database/schema.sql` full SQL Server schema script (generated from the EF migration)
 - `docs/wireframes/` low-fidelity wireframes; `docs/screenshots/` high-fidelity UI screens
-- `docs/USER_STORIES.md`, `docs/TESTING.md`, `docs/PRESENTATION.md`
+- `docs/USER_STORIES.md`, `docs/TESTING.md`
 - `docs/REQUIREMENTS-CHECKLIST.md` every line of the DEPI brief mapped to where it is done
-- `docs/GITHUB.md` repository, collaborators and Pull Request steps · `docs/FIGMA.md` Figma link steps
-- UI/UX design link (Figma): _add the team's Figma link here_
+- Repository: https://github.com/kh7iuop/Campus-Events-Activities-Platform (public). Branch, collaborator and Pull Request steps: `docs/REQUIREMENTS-CHECKLIST.md` section 5.4
+- UI/UX design: the wireframes and the exported high-fidelity screens are what exists today. No Figma file has been created yet.
 
 ## Screenshots
 | | |
 |---|---|
-| ![Home](docs/screenshots/01-home.jpg) | ![Events](docs/screenshots/04-events-list.jpg) |
-| ![Details](docs/screenshots/05-event-details.jpg) | ![Admin](docs/screenshots/14-admin-dashboard.jpg) |
+| ![Home](docs/screenshots/01-home.jpg) | ![Events](docs/screenshots/02-events.jpg) |
+| ![Event details](docs/screenshots/03-event-details.jpg) | ![Admin dashboard](docs/screenshots/10-admin.jpg) |
 
 ## Known limitations
 - Development and automated checks here ran on SQLite (same EF model). The SQL Server migration/script is generated from the same model but was not executed on a live SQL Server in the build environment: run it once on your machine before the demo and tell your team if anything differs.
@@ -102,4 +102,4 @@ Swagger UI at `/swagger` (Development). Endpoints, examples and error codes: `do
 - No email notifications, payments, chat or AI features (out of scope per the brief).
 - Cancelling an event keeps registrations for the record; students are not notified.
 - Time zone: dates are stored and shown as local server time.
-- Figma: the design is delivered as wireframes + exported high-fidelity screens; `docs/FIGMA.md` turns them into a Figma file and link (needs the team's Figma account).
+- Figma: the design is delivered as wireframes (`docs/wireframes/`) and exported high-fidelity screens (`docs/screenshots/`). No Figma file has been created yet; that needs the team's own Figma account.

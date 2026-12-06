@@ -2,7 +2,7 @@
 
 Every line of the brief the team pasted, matched to where it is done in this repository.
 Statuses: **Done** = implemented and tested here · **Team action** = needs the team's own
-GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIGMA.md`.
+GitHub/Figma account or a live demo; the steps are in section 5.4 and section 7 of this file.
 
 ---
 
@@ -12,9 +12,9 @@ GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIG
 |---|---|---|
 | Target level beginner to intermediate | Done | 5 entities, 3 roles, one complete workflow; no advanced extras |
 | Authentication | Done | `AuthController` (`/api/auth/*`) + `AuthService`; cookie auth; `[Authorize]` |
-| Role-aware screens | Done | `js/app.js` (`renderNav`) shows a different nav per role; `[Authorize(Roles=…)]` on `AdminApiController`, the `/api/manage/*` endpoints and `/api/my-registrations`; pages show "Access denied" for the wrong role |
+| Role-aware screens | Done | every page carries the same nav in its own HTML, and `renderNav()` in `js/app.js` adds the links for the signed-in role, marks the active page and wires Log out; `[Authorize(Roles=…)]` on `AdminApiController`, the `/api/manage/*` endpoints and `/api/my-registrations`; pages show "Access denied" for the wrong role |
 | CRUD where relevant | Done | Events: create / edit / publish / cancel (organizer) · registrations: create / cancel (student) · users: role change + activate/deactivate (admin) · categories: add (admin) |
-| Validation | Done | Data annotations on view models (client + server) **and** rule checks in the services (`EventService.ValidateAsync`, `AuthService.RegisterAsync`) |
+| Validation | Done | rule checks in the services return per-field errors (`EventService.ValidateAsync`, `AuthService.RegisterAsync`), and the HTML5 attributes on the form fields stop empty or malformed input before the request is sent |
 | Dashboard or summary view | Done | `/Admin` dashboard: users by role, events by status, active registrations, top events, events by category |
 | At least one complete end-to-end business workflow | Done | Organizer creates a draft → publishes → student registers → organizer opens the attendee list → admin moderates. Automated in `tests-e2e/e2e.js` (31 checks) |
 
@@ -23,7 +23,7 @@ GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIG
 | Requirement | Status | Where / how |
 |---|---|---|
 | Frontend HTML5 + CSS3 + JavaScript | Done | `frontend/public/*.html` (plain HTML5 pages), `frontend/public/css/style.css` (hand-written CSS, no framework), `frontend/public/js/app.js` (plain JavaScript) |
-| Responsive pages | Done | Breakpoints at 900 px and 560 px; verified at 390 px wide by the browser checks (no horizontal overflow) |
+| Responsive pages | Done | the layout collapses to one column at 760 px (`style.css`); verified at 390 px wide by the browser checks (no horizontal overflow) |
 | fetch/AJAX with a separate API | Done | The whole frontend uses `fetch()` against the JSON API in `Controllers/Api.cs` (`/api/events`, `/api/auth`, `/api/manage`, `/api/admin`); the backend is separate from the HTML files |
 | Bootstrap only if approved | Done | Bootstrap is **not** used |
 | Backend C# / ASP.NET Core | Done | `backend/CampusEvents.Web` — ASP.NET Core 8 Web API (JSON controllers + Swagger) |
@@ -46,10 +46,10 @@ GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIG
 | No online payment | Done | Not implemented |
 | No real-time chat | Done | Not implemented |
 | No AI recommendations | Done | Not implemented |
-| No complex third-party integrations | Done | Only static assets: photos from Unsplash (free licence, credited in `frontend/public/images/CREDITS.md`) and the Inter font from Google Fonts, which falls back to the system font offline |
+| No complex third-party integrations | Done | Only static assets: photos from Unsplash (free licence, credited in `frontend/public/images/CREDITS.md`). No third-party scripts, fonts or CDN; the type is the system font stack |
 | Realistic sample data, no real personal data | Done | `Data/DbSeeder.cs` — fictional students/organizers on `@campus.test` addresses |
 | Polished, fully tested MVP | Done | 77 unit tests + 31 browser checks |
-| Team can explain DB design, controller flow, rules and tests | Done | `docs/EXPLANATION_AR.md` (Arabic walkthrough) and `docs/PRESENTATION.md` |
+| Team can explain DB design, controller flow, rules and tests | Done | the diagrams in `docs/diagrams/`, `docs/API.md`, `docs/TESTING.md` and the tables in section 5.5 cover the DB design, the controller flow, the rules and the tests |
 
 ## 4. Project 1 — Campus Events & Activities Platform
 
@@ -67,7 +67,7 @@ GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIG
 |---|---|---|
 | Register, log in, log out | Done | `AuthController` Register / Login / Logout (`register.html`, `login.html`) |
 | Browse and search; filter by category, date, availability | Done | `EventService.SearchPublishedAsync` — text search over title/description/venue, category, `From`/`To`, `AvailableOnly`, pagination |
-| Event details: venue, date, capacity, remaining seats | Done | `Events/Details.cshtml`, `Event.RemainingSeats` |
+| Event details: venue, date, capacity, remaining seats | Done | `event.html?id=` (filled from `GET /api/events/{id}`), `Event.RemainingSeats` |
 | Organizer: create, edit, publish, cancel, view registrations | Done | `/api/manage/events/*` + `EventService` + `organizer.html`, `event-form.html`, `registrations.html` |
 | Student: register and cancel, clear status | Done | `RegistrationService`, status shown on the event page and in "My registrations" |
 | Admin dashboard: basic counts + event moderation | Done | `AdminService.GetDashboardAsync`, `admin.html`, `organizer.html` |
@@ -76,7 +76,7 @@ GitHub/Figma account or a live demo, steps are in `docs/GITHUB.md` and `docs/FIG
 
 | Rule | Status | Where / how |
 |---|---|---|
-| Title, description, date, venue required | Done | `EventFormVm` annotations + `EventService.ValidateAsync` (both return field errors) |
+| Title, description, date, venue required | Done | `required` on those fields in `event-form.html` + `EventService.ValidateAsync` (field errors come back as `fieldErrors`) |
 | Registration blocked when full, cancelled or ended | Done | `RegistrationService.RegisterAsync` (three explicit checks); tested |
 | A student cannot register twice | Done | Service check + unique index `(EventId, StudentId)`; the index is the backstop for double-clicks |
 | Only the event owner or an admin can modify an event | Done | `EventService.CanManage`, used by edit / publish / cancel / registrations; tested for another organizer and for a student |
@@ -103,14 +103,14 @@ Sign in → events list → filter → details → register (capacity + duplicat
 |---|---|---|
 | Consistent visual system (colour, type, spacing, buttons, fields, tables, status labels) | Done | CSS custom properties in `style.css`; one button/field/table/status-label set used everywhere |
 | Low-fidelity wireframes | Done | `docs/wireframes/wireframes.png` (+ `.svg`, generator `wf.py`) |
-| Clickable / high-fidelity design in Figma | **Team action** | High-fidelity screens are exported in `docs/screenshots/`; a Figma file needs the team's Figma account — steps in `docs/FIGMA.md` |
+| Clickable / high-fidelity design in Figma | **Team action** | High-fidelity screens are exported in `docs/screenshots/`. No Figma file exists yet; creating one needs the team's own Figma account |
 | Responsive mobile / tablet / desktop | Done | Responsive grid and a media query at 760 px in `style.css` |
 | Clear navigation and page titles | Done | Nav per role and a `<title>` on every page |
-| Loading states | Done | "Loading..." text while data loads and submit buttons are disabled while a request runs (`js/app.js`) |
+| Loading states | Done | each data page carries a "Loading..." block in its HTML that `showLoading()` swaps for the content, and submit buttons are disabled while a request runs |
 | Empty states | Done | Events list, my registrations, organizer list, attendee list, home |
 | Success messages | Done | Toast messages (`toast()` in `js/app.js`) |
 | Useful error messages | Done | Field-level messages under each input, service messages ("This event is full."), "Event not found" and "Access denied" states |
-| Client + server validation with field-level messages | Done | HTML5 attributes (`required`, `type=email`, `min`) in the browser + service validation on the server, shown under each field |
+| Client + server validation with field-level messages | Done | HTML5 attributes (`required`, `type=email`, `min`) on the fields in each `.html` page + service validation on the server; `showFieldErrors()` puts each message under its field |
 | Accessible labels, contrast, keyboard controls | Done | `<label>` on every field, visible focus outline, semantic headings and landmarks (`header`, `main`, `nav`, `footer`) |
 | Confirmation before destructive actions | Done | `confirm()` dialog before cancelling a registration or an event |
 | Not default-looking CRUD | Done | Hero photo, photo cards, clean tables and stat cards |
@@ -141,12 +141,12 @@ Sign in → events list → filter → details → register (capacity + duplicat
 
 | Requirement | Status | Where / how |
 |---|---|---|
-| One repository, clear name, all members as collaborators | **Team action** | The repository is prepared locally (29 commits, 13 branches). Steps in `docs/GITHUB.md` |
-| Regular commits with meaningful messages | Done | 29 conventional messages, e.g. `feat: browse, search, filter events and register or cancel with business rules`, `test: add xUnit tests …` |
-| Branches `main`, `develop`, `feature/<name>` | Done | `main`, `develop`, `feature/authentication`, `feature/browse-and-register`, `feature/organizer-admin`, `feature/ui-design`, `feature/unit-tests`, `feature/premium-ui-photos`, `fix/ui-polish`, `refactor/frontend-backend-split`, `docs/readme-and-evidence` |
-| Merge through Pull Requests with description and reviewer | **Team action** | `develop` is one release ahead of `main`; open the prepared PR (body in `docs/GITHUB.md`) and request a teammate as reviewer |
+| One repository, clear name, all members as collaborators | **Team action** (repository done) | The repository is public at https://github.com/kh7iuop/Campus-Events-Activities-Platform and holds the project on `main`. Adding the team is still to do: Settings > Collaborators > Add people, then choose Read or Write |
+| Regular commits with meaningful messages | Done | `main` starts from one clean commit ("Campus Events Platform - DEPI capstone"); each later change is its own commit with a conventional message, e.g. `docs: fix README and requirements checklist` |
+| Branches `main`, `develop`, `feature/<name>` | **Team action** | `main` is the only branch today and holds the delivered project. New work goes on a `feature/…` or `docs/…` branch and merges into `main` with a Pull Request; there is no long-lived `develop` branch |
+| Merge through Pull Requests with description and reviewer | **Team action** | Push the branch, then on GitHub: Compare & pull request > describe what changed > Create > request a teammate as reviewer > Merge |
 | Clean repository: `.gitignore`, no build output, no secrets | Done | `.gitignore` covers `bin/`, `obj/`, user files; no secrets committed |
-| Repository URL submitted, instructor can access, final `main` complete | **Team action** | Push and share — `docs/GITHUB.md` |
+| Repository URL submitted, instructor can access, final `main` complete | **Team action** | The repository is public at https://github.com/kh7iuop/Campus-Events-Activities-Platform, so the instructor can open it; send that URL with the submission |
 
 ### 5.5 Unit testing and QA
 
@@ -163,23 +163,23 @@ Sign in → events list → filter → details → register (capacity + duplicat
 | Item | Status | Where |
 |---|---|---|
 | Working application with the MVP features | Done | Run with `dotnet run` from `backend/CampusEvents.Web` |
-| GitHub repository with commits, branches/PRs, README | **Team action** | `docs/GITHUB.md` |
-| UI/UX design link or exported screens | Done (screens) / **Team action** (Figma link) | `docs/screenshots/`; Figma steps in `docs/FIGMA.md` |
+| GitHub repository with commits, branches/PRs, README | **Team action** (repository and README done) | The public repository with its commits and README exists (https://github.com/kh7iuop/Campus-Events-Activities-Platform); the branch and Pull Request step is still the team's to finish (section 5.4) |
+| UI/UX design link or exported screens | Done (screens) / **Team action** (Figma link) | `docs/screenshots/` (11 exported screens) and `docs/wireframes/`; no Figma link yet |
 | Required diagrams (PDF/PNG/source) | Done | `docs/diagrams/` (PNG + `.dot`/`.svg` sources) |
 | Unit tests and evidence they pass | Done | `docs/test-report.txt` |
 | Database schema / seed data or initialisation script | Done | `docs/database/schema.sql`, EF migrations, `DbSeeder.cs` (auto-runs on first start) |
-| Final presentation (5–8 min) and short live demo | Done (script) / **Team action** (deliver it) | `docs/PRESENTATION.md` |
+| Final presentation (5–8 min) and short live demo | **Team action** (deliver it) | The slide deck is kept outside this repository. The demo runs on the seeded sample data (`Data/DbSeeder.cs`) |
 
 ### 5.7 Suggested implementation phases
 
 | Phase | Evidence in the repository |
 |---|---|
 | 1 Understand & plan | `docs/USER_STORIES.md` |
-| 2 Design | `docs/wireframes/`, `docs/diagrams/` (commit `docs: add ERD, use case, class, architecture and sequence diagrams, wireframes`) |
-| 3 Foundation | `chore: initialize solution and .gitignore`, `feat: add entities, DbContext, constraints, migration and seed data`, `feat: add registration, login and logout with hashed passwords and roles` |
-| 4 Core development | `feat: browse, search, filter …`, `feat: organizer event management and admin dashboard with moderation`, `refactor: split repository into frontend/ and backend/` |
-| 5 Testing & refinement | `test: add xUnit tests …`, `fix: polish table actions …`, 31 browser checks |
-| 6 Delivery | `docs: README, API docs, testing report, screenshots, presentation and explanation`, this checklist |
+| 2 Design | `docs/wireframes/`, `docs/diagrams/` (use case, Chen ERD, schema, class, architecture, three sequence diagrams) |
+| 3 Foundation | `CampusEvents.sln`, `.gitignore`, `Models/Entities.cs`, `Data/AppDbContext.cs` with its migration, `Data/DbSeeder.cs`, `Services/AuthService.cs` |
+| 4 Core development | `Services/EventService.cs`, `Services/RegistrationService.cs`, `Services/AdminService.cs`, `Controllers/Api.cs`, `frontend/public/*.html` with `css/style.css` and `js/app.js` |
+| 5 Testing & refinement | `backend/CampusEvents.Tests` (77 tests), `docs/test-report.txt`, `tests-e2e/e2e.js` (31 browser checks), `docs/e2e-results.txt` |
+| 6 Delivery | `README.md`, `docs/API.md`, `docs/TESTING.md`, `docs/screenshots/`, this checklist |
 
 ## 6. Assessment rubric
 
@@ -190,13 +190,13 @@ Sign in → events list → filter → details → register (capacity + duplicat
 | Database design & business rules | 15% | `docs/diagrams/erd.png`, `docs/diagrams/schema.png`, `schema.sql`, unique indexes, check constraints, rules enforced in services and backed by the schema |
 | UI/UX and responsiveness | 15% | `docs/screenshots/`, `style.css`, responsive layout, empty/loading/error states |
 | Unit testing & validation | 15% | 77 xUnit tests, `docs/test-report.txt`, validation at both layers |
-| GitHub workflow & documentation | 10% | 27 commits, branches, `docs/GITHUB.md` for the PR step, README + diagrams + Arabic explanation |
-| Demo and team communication | 5% | `docs/PRESENTATION.md` (5–8 min script), `docs/EXPLANATION_AR.md` (Arabic Q&A prep) |
+| GitHub workflow & documentation | 10% | the public repository with its commits, the branch and Pull Request step (section 5.4), README + diagrams + API and testing docs |
+| Demo and team communication | 5% | the 5–8 min deck (kept outside the repository), the seeded demo data, and the diagrams, API and testing docs for Q&A |
 
 ## 7. What only the team can do
 
-1. **GitHub** — create the repository, push the branches, add the team as collaborators, open the release PR, share the URL with the instructor. Commands and PR text: `docs/GITHUB.md`.
-2. **Figma** — create the file and paste the link. Import steps: `docs/FIGMA.md`.
+1. **GitHub** — the repository is public at https://github.com/kh7iuop/Campus-Events-Activities-Platform. Still to do: add the team as collaborators (Settings > Collaborators, Read or Write), push a change on a `feature/…` or `docs/…` branch and open it as a Pull Request so the reviewer step exists, and send the URL to the instructor.
+2. **Figma** — create the file from `docs/wireframes/` and `docs/screenshots/`, then paste the link in the README.
 3. **SQL Server on your machine** — the app was built and tested here on SQLite (same EF model). Run it once against LocalDB/SQL Server before the demo.
-4. **Live demo and presentation** — follow `docs/PRESENTATION.md`; it uses the seeded sample data.
+4. **Live demo and presentation** — the deck is kept outside the repository; the demo uses the seeded sample data (`Data/DbSeeder.cs`).
 5. **Team names** — add the members' names to the README and the slides.
