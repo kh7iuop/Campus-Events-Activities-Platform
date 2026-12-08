@@ -1,91 +1,116 @@
-using CampusEvents.Web.Data;
-using CampusEvents.Web.Services;
+using CampusEvents.Data;
+using CampusEvents.Core.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.FileProviders;
 
-// The frontend (static files) lives in /frontend/public at the repo root. When the app is published, wwwroot is used.
-static string? FindFrontendPublic()
-{
-    foreach (var start in new[] { Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
-        for (var dir = new DirectoryInfo(start); dir != null; dir = dir.Parent)
-        {
-            var candidate = Path.Combine(dir.FullName, "frontend", "public");
-            if (Directory.Exists(candidate)) return candidate;
-        }
-    return null;
-}
-var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, WebRootPath = FindFrontendPublic() });
+// ---------------------------------------------------------------------------
+// Campus Events & Activities Platform - ASP.NET Core 8 MVC
+//
+// Two folders sit next to each other at the top of the repository:
+//   front/    the pages: plain HTML, CSS, JavaScript and photos
+//   backend/  three projects, and the dependencies point one way only:
+//               CampusEvents.Core  entities, request models, business rules and services
+//               CampusEvents.Data  the DbContext, the migrations and the seed data (uses Core)
+//               CampusEvents.Web   this project: the controllers and this wiring (uses Data)
+//
+// The pages call the controllers with fetch() and the controllers answer JSON.
+// This file is only the wiring: the front folder, the database, the services,
+// the login cookie and the routes.
+// ---------------------------------------------------------------------------
 
-// ---- Configuration (secrets come from appsettings / user-secrets / env vars, never hard-coded) ----
-var provider = builder.Configuration["DatabaseProvider"] ?? "SqlServer";
-var connection = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing. See README.");
+var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<AppDbContext>(o =>
-{
-    if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase)) o.UseSqlite(connection);
-    else o.UseSqlServer(connection);
-});
+// 1. The pages are in the front folder, next to this backend folder.
+var frontFolder = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "..", "front"));
+if (!Directory.Exists(frontFolder))
+    throw new InvalidOperationException(
+        $"The front folder was not found at {frontFolder}. Start the app from the repository root with: dotnet run --project backend/CampusEvents.Web");
 
-// ---- One backend: API controllers call services (business rules), services use the DbContext (EF Core) ----
-builder.Services.AddSingleton<IClock, SystemClock>();
-builder.Services.AddScoped<IAuthService, AuthService>();
-builder.Services.AddScoped<IEventService, EventService>();
-builder.Services.AddScoped<IRegistrationService, RegistrationService>();
-builder.Services.AddScoped<IAdminService, AdminService>();
+var frontFiles = new PhysicalFileProvider(frontFolder);
 
-builder.Services.AddControllers().AddJsonOptions(o => o.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase);
+// 2. Database: SQL Server. The connection string lives in appsettings.json.
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing. See README.md.");
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
+
+// The services in CampusEvents.Core ask for the EF Core DbContext, not for AppDbContext
+// (Core does not know about Data). This line says which context they get.
+builder.Services.AddScoped<DbContext>(provider => provider.GetRequiredService<AppDbContext>());
+
+// 3. Services: they live in CampusEvents.Core, one class per responsibility.
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<EventService>();
+builder.Services.AddScoped<RegistrationService>();
+builder.Services.AddScoped<AdminService>();
+
+// 4. MVC controllers. They return JSON because the frontend is plain JavaScript.
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(options => options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase);
+
+// 5. Swagger: a page that lists every endpoint, so the API can be read and tried by hand.
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(c => c.SwaggerDoc("v1", new() { Title = "Campus Events API", Version = "v1" }));
+builder.Services.AddSwaggerGen(options => options.SwaggerDoc("v1", new() { Title = "Campus Events API", Version = "v1" }));
 
+// 6. Login with a cookie: the browser keeps it and sends it with every fetch().
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(o =>
+    .AddCookie(options =>
     {
-        o.ExpireTimeSpan = TimeSpan.FromHours(8);
-        o.SlidingExpiration = true;
-        o.Cookie.HttpOnly = true;
-        o.Cookie.SameSite = SameSiteMode.Strict;
-        // The frontend is plain HTML + fetch(), so the API answers 401/403 as JSON status codes (no HTML redirect)
-        o.Events.OnRedirectToLogin = ctx => { ctx.Response.StatusCode = 401; return Task.CompletedTask; };
-        o.Events.OnRedirectToAccessDenied = ctx => { ctx.Response.StatusCode = 403; return Task.CompletedTask; };
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.SlidingExpiration = true;
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.LoginPath = "/login.html";
+        // The pages talk JSON, so a signed-out request must get 401, not a redirect to a login page.
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        };
     });
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+// Create or update the database from the migrations, then insert the roles, the categories,
+// the admin account and (unless DemoData:Enabled is false) the sample events.
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    if (provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase)) await db.Database.EnsureCreatedAsync();
-    else await db.Database.MigrateAsync();
-    // No password default in code: it comes from configuration (user-secrets / env var / appsettings).
-    // appsettings.Development.json carries a demo value so `dotnet run` works out of the box in Development.
-    var adminPassword = app.Configuration["Seed:AdminPassword"];
-    if (string.IsNullOrWhiteSpace(adminPassword))
-        throw new InvalidOperationException(
-            "Seed:AdminPassword is not configured. Run: dotnet user-secrets set \"Seed:AdminPassword\" \"<password>\" " +
-            "or set the environment variable Seed__AdminPassword. See README > Environment variables.");
-    await DbSeeder.SeedAsync(db, app.Configuration.GetValue("Seed:SampleData", true), adminPassword);
+    await db.Database.MigrateAsync();
+
+    // The demo data settings come from appsettings.json; Data receives them as a plain object.
+    var demoData = app.Configuration.GetSection("DemoData").Get<DemoDataSettings>()
+                   ?? new DemoDataSettings(true, null, null, null, null);
+    await DbInitializer.SeedAsync(db, demoData);
 }
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler(a => a.Run(async ctx => { ctx.Response.StatusCode = 500; await ctx.Response.WriteAsJsonAsync(new { error = "Something went wrong." }); }));
+    app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+        await context.Response.WriteAsJsonAsync(new { error = "Something went wrong." });
+    }));
     app.UseHsts();
 }
-else
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Campus Events API v1"));
-}
 
-app.UseDefaultFiles();
-app.UseDefaultFiles();
-app.UseStaticFiles();
+// "/" opens front/index.html, and the css, js and images are served from the same folder.
+app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = frontFiles });
+app.UseStaticFiles(new StaticFileOptions { FileProvider = frontFiles });
+
+// The endpoint list, at /swagger.
+app.UseSwagger();
+app.UseSwaggerUI(options => options.SwaggerEndpoint("/swagger/v1/swagger.json", "Campus Events API v1"));
+
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
-app.Run();
 
-public partial class Program { }
+app.Run();

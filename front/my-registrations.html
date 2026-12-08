@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My registrations - Campus Events</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="myregs">
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="/">Campus Events</a>
+    <nav id="nav">
+      <a class="nav-main" href="/index.html">Home</a>
+      <a class="nav-main" href="/events.html">Events</a>
+      <span id="navAuth"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container" id="content">
+
+    <div class="loading" id="pageLoading">Loading...</div>
+
+    <div class="empty" id="regsEmpty" hidden>
+      You have not registered for any event yet. <a href="/events.html">Browse events</a>
+    </div>
+
+    <div class="table-scroll">
+      <table id="regsTable" hidden>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>When</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="regsBody"></tbody>
+    </table>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">Campus Events &amp; Activities Platform - DEPI capstone</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
