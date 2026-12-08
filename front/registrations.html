@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendees - Campus Events</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="registrations">
+
+<header class="site">
+  <div class="container">
+    <a class="logo" href="/">Campus Events</a>
+    <nav id="nav">
+      <a class="nav-main" href="/index.html">Home</a>
+      <a class="nav-main" href="/events.html">Events</a>
+      <span id="navAuth"></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container" id="content">
+
+    <h1>Attendees</h1>
+    <p class="muted" id="regEventTitle"></p>
+
+    <div class="loading" id="pageLoading">Loading...</div>
+
+    <div class="empty" id="attError" hidden>
+      <h2 id="attErrorText"></h2>
+    </div>
+
+    <div class="empty" id="attEmpty" hidden>Nobody has registered yet.</div>
+
+    <div class="table-scroll">
+      <table id="attTable" hidden>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody id="attBody"></tbody>
+    </table>
+
+    </div>
+
+  </div>
+</main>
+
+<footer class="site">Campus Events &amp; Activities Platform - DEPI capstone</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

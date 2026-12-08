@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>CampusEvents.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The services read and write the database with LINQ, and one of them opens a transaction
+         with an isolation level, so Core uses EF Core itself. The SQL Server provider is not
+         here: that belongs to CampusEvents.Data. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Only for PasswordHasher<User>: the framework's password hashing, used in AuthService. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>
